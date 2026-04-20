@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Job</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-shell narrow">
+    <section class="card">
+        <h1>Apply for Job</h1>
+        <p>You are applying for <strong th:text="${job.title}">Java Developer</strong>.</p>
+        <p><strong>Location:</strong> <span th:text="${job.location}">Bangalore</span></p>
+        <p><strong>Skills Required:</strong> <span th:text="${job.skills}">Spring Boot</span></p>
+        <form th:action="@{'/apply/' + ${job.id}}" method="post">
+            <button type="submit">Confirm Application</button>
+            <a th:href="@{'/jobs/' + ${job.id}}" class="link-button">Cancel</a>
+        </form>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="topbar">
+        <h1>Job Details</h1>
+        <div class="topbar-actions">
+            <a th:href="@{/jobs}">Back to Jobs</a>
+        </div>
+    </header>
+
+    <section class="card detail-card">
+        <h2 th:text="${job.title}">Software Engineer</h2>
+        <p><strong>Employer:</strong> <span th:text="${job.employer.name}">ABC Corp</span></p>
+        <p><strong>Location:</strong> <span th:text="${job.location}">Mumbai</span></p>
+        <p><strong>Category:</strong> <span th:text="${job.category} ?: 'General'">IT</span></p>
+        <p><strong>Experience:</strong> <span th:text="${job.experience} ?: 'Any'">Any</span></p>
+        <p><strong>Salary:</strong> <span th:text="${job.salary} ?: 'Negotiable'">50000</span></p>
+        <p><strong>Skills:</strong> <span th:text="${job.skills}">Spring Boot, MySQL</span></p>
+        <div>
+            <strong>Description:</strong>
+            <p th:text="${job.description}">Detailed description here</p>
+        </div>
+        <a th:href="@{'/apply/' + ${job.id}}" class="btn">Apply Now</a>
+    </section>
+</div>
+</body>
+</html>

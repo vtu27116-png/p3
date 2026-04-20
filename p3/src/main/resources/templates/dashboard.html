@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="topbar">
+        <h1>Student Dashboard</h1>
+        <div class="topbar-actions">
+            <a th:href="@{/jobs}">Browse Jobs</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="ghost">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div th:if="${param.updated}" class="alert success">Profile updated successfully.</div>
+    <div th:if="${param.applied}" class="alert success">Application submitted successfully.</div>
+
+    <section class="grid two">
+        <div class="card">
+            <h2>My Profile</h2>
+            <form th:action="@{/student/profile}" th:object="${profileForm}" method="post" enctype="multipart/form-data">
+                <label>Name</label>
+                <input type="text" th:field="*{name}" required>
+
+                <label>Email</label>
+                <input type="email" th:value="${user.email}" readonly>
+
+                <label>Skills</label>
+                <textarea th:field="*{skills}"></textarea>
+
+                <label>Experience</label>
+                <input type="text" th:field="*{experience}">
+
+                <label>Location</label>
+                <input type="text" th:field="*{location}">
+
+                <label>Upload Resume</label>
+                <input type="file" name="resumeFile" accept=".pdf,.doc,.docx">
+
+                <div th:if="${user.resumePath != null}" class="resume-box">
+                    Resume available:
+                    <a th:href="@{'/resumes/' + ${@templateUtils.filename(user.resumePath)}}" target="_blank">Download</a>
+                </div>
+
+                <button type="submit">Update Profile</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>My Applications</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="jobApplication : ${applications}">
+                        <td th:text="${jobApplication.job.title}">Java Developer</td>
+                        <td th:text="${jobApplication.job.employer.name}">Employer</td>
+                        <td><span class="badge" th:text="${jobApplication.status}">APPLIED</span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(applications)}">
+                        <td colspan="3">No applications submitted yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Latest Jobs</h2>
+        <div class="job-grid">
+            <article class="job-card" th:each="job : ${recentJobs}">
+                <h3 th:text="${job.title}">Backend Developer</h3>
+                <p th:text="${job.location}">Hyderabad</p>
+                <p th:text="${job.skills}">Java, SQL</p>
+                <a th:href="@{'/jobs/' + ${job.id}}">View Details</a>
+            </article>
+        </div>
+    </section>
+</div>
+</body>
+</html>

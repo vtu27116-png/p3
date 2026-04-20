@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <h1>Something went wrong</h1>
+    <p th:text="${errorMessage ?: 'We could not complete that request. Please try again.'}">An unexpected error occurred.</p>
+    <p th:if="${status != null}" class="hero-copy">Status code: <span th:text="${status}">500</span></p>
+    <a th:href="@{/jobs}" class="btn">Return to Jobs</a>
+</div>
+</body>
+</html>

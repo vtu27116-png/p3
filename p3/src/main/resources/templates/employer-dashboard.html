@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="topbar">
+        <h1>Employer Dashboard</h1>
+        <div class="topbar-actions">
+            <a th:href="@{/jobs}">Public Jobs</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="ghost">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div th:if="${param.created}" class="alert success">Job posted successfully.</div>
+    <div th:if="${param.updated}" class="alert success">Job updated successfully.</div>
+    <div th:if="${param.deleted}" class="alert info">Job deleted successfully.</div>
+
+    <section class="grid two">
+        <div class="card">
+            <h2 th:text="${editing} ? 'Edit Job' : 'Post New Job'">Post New Job</h2>
+            <form th:action="${editing} ? @{'/employer/jobs/' + ${jobForm.id} + '/update'} : @{/employer/jobs}"
+                  th:object="${jobForm}"
+                  method="post">
+                <label>Title</label>
+                <input type="text" th:field="*{title}" required>
+
+                <label>Description</label>
+                <textarea th:field="*{description}" required></textarea>
+
+                <label>Skills</label>
+                <textarea th:field="*{skills}" required></textarea>
+
+                <label>Category</label>
+                <input type="text" th:field="*{category}">
+
+                <label>Salary</label>
+                <input type="number" step="0.01" th:field="*{salary}">
+
+                <label>Location</label>
+                <input type="text" th:field="*{location}" required>
+
+                <label>Experience</label>
+                <input type="text" th:field="*{experience}">
+
+                <button type="submit" th:text="${editing} ? 'Update Job' : 'Create Job'">Create Job</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>My Jobs</h2>
+            <div class="job-list-mini">
+                <article class="mini-job" th:each="job : ${jobs}">
+                    <h3 th:text="${job.title}">Java Engineer</h3>
+                    <p th:text="${job.location}">Chennai</p>
+                    <div class="inline-actions">
+                        <a th:href="@{'/employer/jobs/' + ${job.id} + '/edit'}">Edit</a>
+                        <a th:href="@{'/employer/jobs/' + ${job.id} + '/applicants'}">Applicants</a>
+                        <form th:action="@{'/employer/jobs/' + ${job.id} + '/delete'}" method="post">
+                            <button type="submit" class="danger-link">Delete</button>
+                        </form>
+                    </div>
+                </article>
+                <p th:if="${#lists.isEmpty(jobs)}">No jobs posted yet.</p>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

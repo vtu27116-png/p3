@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Job Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <h1>Job Portal</h1>
+    <p>Sign in to continue</p>
+
+    <div th:if="${param.registered}" class="alert success">Registration completed. Please log in.</div>
+    <div th:if="${param.error}" class="alert danger">Invalid email or password.</div>
+    <div th:if="${param.logout}" class="alert info">You have been logged out.</div>
+
+    <form th:action="@{/login}" method="post">
+        <label>Email</label>
+        <input type="email" name="username" placeholder="Enter email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="auth-switch">New here? <a th:href="@{/register}">Create an account</a></p>
+</div>
+</body>
+</html>

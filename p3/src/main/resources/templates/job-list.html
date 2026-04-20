@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Listings</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/filter.js}" defer></script>
+</head>
+<body>
+<div class="page-shell jobs-shell">
+    <header class="topbar jobs-hero">
+        <div class="brand-block">
+            <div class="brand-lockup">
+                <img th:src="@{/images/job-portal-logo.svg}" src="/images/job-portal-logo.svg" alt="Job Portal logo" class="brand-logo">
+                <div>
+                    <span class="eyebrow">Career platform</span>
+                    <h1>Explore Jobs</h1>
+                </div>
+            </div>
+            <p class="hero-copy">Discover curated opportunities, compare roles faster, and move from browsing to applying with confidence.</p>
+        </div>
+        <div class="topbar-actions">
+            <a th:href="@{/dashboard}" class="nav-pill">Dashboard</a>
+            <a th:href="@{/login}" class="nav-pill nav-pill-solid">Login</a>
+        </div>
+    </header>
+
+    <section class="card jobs-filter-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Search smarter</span>
+                <h2>Find your next role</h2>
+            </div>
+            <div class="results-chip" th:text="${#lists.size(jobs)} + ' open roles'">3 open roles</div>
+        </div>
+        <form th:action="@{/jobs}" method="get" class="filter-grid" id="jobFilterForm">
+            <input type="text" name="location" id="locationFilter" th:value="${location}" placeholder="Location">
+            <input type="text" name="category" id="categoryFilter" th:value="${category}" placeholder="Category">
+            <input type="text" name="experience" id="experienceFilter" th:value="${experience}" placeholder="Experience">
+            <button type="submit" class="search-button">Filter Jobs</button>
+        </form>
+    </section>
+
+    <section class="job-grid">
+        <article class="job-card" th:each="job : ${jobs}">
+            <div class="job-meta">
+                <span class="job-pill" th:text="${job.category} ?: 'General'">IT</span>
+                <span class="job-location">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="mini-icon">
+                        <path d="M12 21s6-5.8 6-11a6 6 0 1 0-12 0c0 5.2 6 11 6 11Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="12" cy="10" r="2.2" fill="currentColor"/>
+                    </svg>
+                    <span th:text="${job.location}">Pune</span>
+                </span>
+            </div>
+            <div class="job-card-top">
+                <div class="job-icon-wrap">
+                    <svg viewBox="0 0 32 32" aria-hidden="true" class="job-icon">
+                        <rect x="5" y="8" width="22" height="16" rx="4" fill="currentColor" fill-opacity=".14"/>
+                        <path d="M11 11.5h10M9 16h14M13 20.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 th:text="${job.title}">Full Stack Developer</h3>
+            </div>
+            <p class="job-description" th:text="${job.description}">Job description</p>
+            <div class="job-stats">
+                <div class="stat-line">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="mini-icon">
+                        <path d="M4 18h16M7 14l3-3 3 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span><strong>Skills:</strong> <span th:text="${job.skills}">Java, React</span></span>
+                </div>
+                <div class="stat-line">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="mini-icon">
+                        <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/>
+                    </svg>
+                    <span><strong>Experience:</strong> <span th:text="${job.experience} ?: 'Any'">2 years</span></span>
+                </div>
+            </div>
+            <div class="job-card-footer">
+                <a th:href="@{'/jobs/' + ${job.id}}" class="view-job-button">
+                    <span>View Job</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow-icon">
+                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </article>
+        <article class="job-card empty" th:if="${#lists.isEmpty(jobs)}">
+            <h3>No jobs found</h3>
+            <p>Try adjusting your filters.</p>
+        </article>
+    </section>
+</div>
+</body>
+</html>
